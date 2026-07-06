@@ -1,0 +1,471 @@
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  padding-left: 0;
+}
+
+/* ── Dim overlay ── */
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: rgba(40, 45, 54, 0.68);
+  pointer-events: none;
+  animation: dimIn 0.32s ease-out;
+}
+
+@keyframes dimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── Reveal panel ── */
+@keyframes revealBarIn {
+  0% { opacity: 0; transform: translateX(-120px) rotate(-20deg) scaleX(0.72); }
+  60% { opacity: 0.96; transform: translateX(18px) rotate(-20deg) scaleX(1.03); }
+  100% { opacity: 0.92; transform: translateX(0) rotate(-20deg) scaleX(1); }
+}
+
+.revealPanel {
+  position: absolute;
+  top: 44vh;
+  left: -6vw;
+  width: 88vw;
+  height: 60vh;
+  z-index: 12;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(243,246,252,0.98) 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 88px) 100%, 0 100%);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.18), 18px 0 0 rgba(215, 13, 44, 0.82), 28px 0 0 rgba(255,255,255,0.26);
+  opacity: 0;
+  transform: translateX(-40px) rotate(-20deg);
+  transform-origin: left bottom;
+}
+
+.revealPanel.mounted {
+  opacity: 0.92;
+  transform: translateX(0) rotate(-20deg);
+  animation: revealBarIn 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.revealPanel::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 8px;
+  background: linear-gradient(180deg, #e03d31 0%, #eb3333 100%);
+  clip-path: inherit;
+}
+
+.revealUpperBar {
+  position: absolute;
+  top: 10%; left: 0;
+  width: 100%; height: 40%;
+  background: rgba(0, 0, 0, 0.92);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  text-align: center;
+}
+
+.revealUpperLine {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  line-height: 1.15;
+}
+
+.revealLowerBar {
+  position: absolute;
+  top: 58%; right: 0;
+  width: 48%;
+  min-height: 20%; max-height: 34%;
+  background: rgba(0, 0, 0, 0.92);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: 0.4px;
+  text-transform: lowercase;
+  white-space: normal;
+  overflow-y: auto;
+  padding: 10px 18px 10px 22px;
+}
+
+/* ── Portrait ── */
+@keyframes portraitIn {
+  0% { opacity: 0; transform: translateX(78px) skewX(-8deg) scale(0.94); filter: blur(8px); }
+  55% { opacity: 0.9; transform: translateX(-8px) skewX(-8deg) scale(1.015); filter: blur(0); }
+  100% { opacity: 0.96; transform: translateX(0) skewX(-8deg) scale(1); filter: blur(0); }
+}
+
+.portraitShell {
+  position: absolute;
+  top: 0; right: -3vw;
+  z-index: 13;
+  pointer-events: none;
+  width: 43vw; height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(24px) skewX(-8deg) scale(0.98);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.portraitShell.mounted {
+  opacity: 0.96;
+  transform: translateX(0) skewX(-8deg) scale(1);
+  animation: portraitIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portrait {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: top right;
+  transform: skewX(8deg) scale(1.08);
+  transform-origin: top right;
+}
+
+/* ── LB / RB nav ── */
+@keyframes rightNavPop {
+  0% { opacity: 0; transform: scale(0.55) translateY(-10px); }
+  65% { opacity: 1; transform: scale(1.1) translateY(2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes arrowLeft {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(-5px); opacity: 0.4; }
+}
+
+@keyframes arrowRight {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  50% { transform: translateX(5px); opacity: 0.4; }
+}
+
+.rightNav {
+  position: absolute;
+  top: 10vh; left: 6vw;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 14;
+  transform: translateX(-40px) rotate(-20deg);
+  transform-origin: left bottom;
+  animation: rightNavPop 0.38s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.rightNav .navBtn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 100px;
+  letter-spacing: 3px;
+  line-height: 1;
+  user-select: none;
+  color: #fff;
+  -webkit-text-stroke: 2px #000;
+  paint-order: stroke fill;
+  background: none;
+  border: none;
+  padding: 0 6px;
+}
+
+.rightNav .navDot {
+  width: 16px; height: 16px;
+  border-radius: 999px;
+  background: #111;
+  margin: 0 10px;
+  flex-shrink: 0;
+}
+
+.rightNav .navArrow {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: #c4001a;
+  display: inline-block;
+  user-select: none;
+}
+
+.rightNav .navArrow.left { animation: arrowLeft 0.8s ease-in-out infinite; }
+.rightNav .navArrow.right { animation: arrowRight 0.8s ease-in-out infinite; }
+
+/* ── Each bar ── */
+.bar {
+  position: relative;
+  width: 45vw;
+  height: 64px;
+  transition: height 0.3s cubic-bezier(0.22,1,0.36,1);
+  background: #111;
+  cursor: pointer;
+  pointer-events: all;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.65);
+  z-index: 1;
+}
+
+.barOuter {
+  position: relative;
+  flex-shrink: 0;
+  transform: translateX(-100%);
+}
+
+.barOuter.active .bar { height: 90px; }
+.barOuter.active .barRed { height: 90px; }
+.barOuter:nth-child(1) { transition-delay: 0ms; }
+.barOuter:nth-child(2) { transition-delay: 80ms; }
+.barOuter:nth-child(3) { transition-delay: 160ms; }
+
+.barRed {
+  position: absolute;
+  top: 0; left: 0;
+  width: 45vw; height: 64px;
+  background: #c4001a;
+  clip-path: polygon(50% 0, 100% 0, 100% 100%, calc(50% - 10px) 100%);
+  transform: translateY(-7px);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.barOuter.active .barRed { opacity: 1; }
+
+.barFill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: #ffffff;
+  clip-path: polygon(100% 0, 100% 0, calc(100% - 32px) 100%, calc(100% - 32px) 100%);
+  transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.barOuter.active .barFill {
+  clip-path: polygon(22% 0, 100% 0, calc(100% - 14px) 100%, calc(22% + 138px) 100%);
+}
+
+.barShade {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 73%; width: 6%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 100%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.barOuter.active .barShade { opacity: 1; }
+
+.bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.barContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 50px;
+  letter-spacing: -2px;
+  color: #ffffff;
+  transform: rotate(-30deg);
+  user-select: none;
+  line-height: 1;
+  padding: 0 16px 0 8px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-left: 78px;
+}
+
+.mainTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 4px;
+  line-height: 1;
+  color: rgba(255,255,255,0.85);
+  transition: color 0.2s ease;
+  user-select: none;
+}
+
+.barOuter.active .label { color: #111111; }
+
+.char {
+  position: absolute;
+  top: 0; left: 110px;
+  height: 100%;
+  width: auto;
+  max-width: 160px;
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+  z-index: 3;
+  clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+}
+
+/* ── Footer hints ── */
+.footer {
+  position: fixed;
+  bottom: 20px; right: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  font-family: 'Bebas Neue', sans-serif;
+  z-index: 14;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.6s;
+}
+
+.footer.mounted { opacity: 1; }
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: rgba(255,255,255,0.22);
+}
+
+.footerKey {
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 3px;
+  padding: 1px 6px;
+  font-size: 11px;
+}
+
+/* ── Mobile controls ── */
+.mobileControls {
+  display: none;
+}
+
+.mobileBtn {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1.2px;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  min-width: 86px;
+}
+
+@media (max-width: 768px) {
+  .portraitShell {
+    top: 8vh;
+    right: -9vw;
+    width: 46vw;
+    height: 44vh;
+    z-index: 13;
+  }
+
+  .portrait {
+    transform: none;
+    object-position: center top;
+  }
+
+  .revealPanel {
+    top: 44vh;
+    left: 4vw;
+    right: 6vw;
+    width: auto;
+    height: 50vh;
+    z-index: 14;
+    transform: translateX(0) rotate(0deg);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.24), 10px 0 0 rgba(215, 13, 44, 0.9), 16px 0 0 rgba(255,255,255,0.24);
+  }
+
+  .revealPanel.mounted {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  .revealUpperBar {
+    top: 10%; height: 46%;
+    width: 96%; left: 2%;
+  }
+
+  .revealUpperLine {
+    font-size: 14px;
+    line-height: 1.1;
+    padding: 0 10px;
+  }
+
+  .revealLowerBar {
+    top: 62%;
+    width: 88%;
+    font-size: 15px;
+    line-height: 1.2;
+    padding: 8px 12px;
+  }
+
+  .rightNav {
+    top: 2vh; left: 4vw;
+    transform: translateX(0) rotate(-12deg);
+  }
+
+  .mobileControls {
+    position: fixed;
+    left: 8px; right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 18;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    pointer-events: all;
+  }
+
+  .footer { display: none; }
+
+  .bar, .barRed { width: min(96vw, 560px); }
+}

@@ -1,0 +1,80 @@
+/* ── Global Reset & Shared Styles ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --p3-red: #c4001a;
+  --p3-red-bright: #ff2a2a;
+  --p3-cyan: #3ce2ff;
+  --p3-cyan-light: #85f4ff;
+  --p3-dark: #0a0a0e;
+  --p3-blue-deep: #10185f;
+  --p3-blue-card: #0f1760;
+  --p3-white: #f6fbff;
+  --font-anton: 'Anton', sans-serif;
+  --font-bebas: 'Bebas Neue', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-barlow: 'Barlow Condensed', sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ── Full-screen canvas wrapper ── */
+.scene-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scene-container canvas {
+  display: block;
+}
+
+/* ── Page wrapper ── */
+.page-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ── Transition overlay container ── */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.transition-block {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
